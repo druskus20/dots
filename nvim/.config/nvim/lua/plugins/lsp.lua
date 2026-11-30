@@ -59,17 +59,19 @@ return {
         local menu = utils.menu.get_current()
         if not menu then return end
 
-        if menu.prev_menu then
-          menu.prev_menu:close()
+        -- Find root menu (traverse up the chain to the breadcrumb bar menu)
+        local root_menu = menu
+        while root_menu.prev_menu do
+          root_menu = root_menu.prev_menu
         end
 
-        local bar = bar_utils.get({ win = menu.prev_win })
+        local bar = bar_utils.get({ win = root_menu.prev_win })
         if not bar then return end
 
-        -- Find current index
+        -- Find current breadcrumb index from root menu
         local current_idx = nil
         for _, component in ipairs(bar.components) do
-          if component.menu == menu then
+          if component.menu == root_menu then
             current_idx = component._.bar_idx
             break
           end
@@ -82,6 +84,7 @@ return {
           return
         end
 
+        -- Close all menus (including nested ones)
         menu:close()
         bar:pick(target_idx)
       end
