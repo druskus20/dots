@@ -91,8 +91,8 @@ return {
           return
         end
 
-        -- Close all menus (including nested ones)
-        menu:close()
+        -- Close all menus from the root (closes entire menu hierarchy)
+        root_menu:close()
         bar:pick(target_idx)
       end
       local expand_menu = function()
