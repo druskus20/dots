@@ -173,4 +173,7 @@ export XDG_PROJECTS_DIR="$HOME/code"
 
 
 export COPILOT_HOME="$XDG_CONFIG_HOME"/copilot
+
+. "/home/drusk/.local/share/cargo/env"
+
 # vim:foldmarker=foldstart,foldend

@@ -1,7 +1,7 @@
 # -------------------------------------------------
 # Should go first
 
-export TMUX_ENABLED=true
+export TMUX_ENABLED="true"
 export TMUX_THEME="oled"
 
 # Start tmux (only if not already in a tmux session)
@@ -210,7 +210,6 @@ function load-prompt() {
 }
 
 # -------------------------------------------------
-
 if [[ $TMUX_ENABLED == "true" ]]; then
   safe-start-tmux
   instant-prompt

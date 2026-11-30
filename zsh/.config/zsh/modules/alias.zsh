@@ -1,5 +1,5 @@
 # sudo not required for some system commands
-for command in mount umount sv apt pacman updatedb su shutdown poweroff reboot docker ; do
+for command in mount umount sv dnf pacman updatedb su shutdown poweroff reboot docker ; do
 	alias $command="sudo $command"
 done; unset command
 
@@ -10,7 +10,6 @@ alias rm="rm -i"
 alias rm='echo "NOPE"' 
 alias "git reset --hard"='echo "Fuck you"' 
 
-alias sai="sudo apt install"
 alias open="xdg-open"
 alias vim="nvim"
 alias vi="nvim"
@@ -106,10 +105,3 @@ alias gunwip='git rev-list --max-count=1 --format="%s" HEAD | grep -q "\--wip--"
 alias qrenderdoc="QT_QPA_PLATFORM=xcb DISPLAY=:0 ~/renderdoc/build/bin/qrenderdoc"
 
 
-dnf() {
-    if [[ $EUID -ne 0 ]]; then
-        sudo dnf "$@"
-    else
-        command dnf "$@"
-    fi
-}
