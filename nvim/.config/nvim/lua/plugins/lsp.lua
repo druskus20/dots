@@ -20,7 +20,6 @@ return {
     }
   },
   {
-    "Bekaboo/dropbar.nvim",
     event = "LspAttach",
     keys = {
       {
@@ -29,16 +28,11 @@ return {
           local dropbar_utils = require("dropbar.utils")
           local dropbar_api = require("dropbar.api")
           local bar = dropbar_utils.bar.get_current()
+          if not bar then
+            return
+          end
           local components = bar.components
           dropbar_api.pick(#components)
-          --if not menu then
-          --  return
-          --end
-          --local cursor = vim.api.nvim_win_get_cursor(menu.win)
-          --local component = menu.entries[cursor[1]]:first_clickable(cursor[2])
-          --if component then
-          --  menu:click_on(component, nil, 1, "l")
-          --end
         end,
         desc = "Pick symbols in winbar"
       },
@@ -60,53 +54,81 @@ return {
         end
       end
 
-      -- Bug: after pressing "next_breadcrumb", (if no "popup" is open) it goes back
-      -- 1 more breadcrumb than it should
       local function prev_breadcrumb()
         local menu = utils.menu.get_current()
-        if menu.prev_menu then
-          menu:close()
+        if not menu then
+          return
         end
-        local bar = bar_utils.get({ win = menu.prev_win })
+
+        -- Close nested menus
+        if menu.prev_menu then
+          menu.prev_menu:close()
+        end
+
+        local prev_win = menu.prev_win
+
+        -- Get bar and find which component opened this menu
+        local bar = bar_utils.get({ win = prev_win })
         if not bar then
           return
         end
-        local barComponents = bar.components
-        for _, component in ipairs(barComponents) do
-          if component.menu then
-            local idx = component._.bar_idx
-            if idx > 1 then -- Only move if not at the first item
-              menu:close()
-              api.pick(idx - 1)
-            end
+
+        -- Find the index by checking which component has this menu
+        local current_idx = nil
+        for _, component in ipairs(bar.components) do
+          if component.menu == menu then
+            current_idx = component._.bar_idx
             break
           end
         end
+
+        if not current_idx or current_idx <= 1 then
+          return
+        end
+
+        -- Close current menu and pick previous
+        menu:close()
+        bar:pick(current_idx - 1)
       end
 
 
-      -- Bug: only works once
       local function next_breadcrumb()
         local menu = utils.menu.get_current()
-        if menu.prev_menu then
-          menu:close()
+        if not menu then
+          return
         end
-        local bar = bar_utils.get({ win = menu.prev_win })
+
+        -- Close nested menus
+        if menu.prev_menu then
+          menu.prev_menu:close()
+        end
+
+        local prev_win = menu.prev_win
+
+        -- Get bar and find which component opened this menu
+        local bar = bar_utils.get({ win = prev_win })
         if not bar then
           return
         end
-        local barComponents = bar.components
-        local maxIdx = #barComponents
-        for _, component in ipairs(barComponents) do
-          if component.menu then
-            local idx = component._.bar_idx
-            if idx < maxIdx then
-              menu:close()
-              api.pick(idx + 1)
-            end
+
+        local maxIdx = #bar.components
+
+        -- Find the index by checking which component has this menu
+        local current_idx = nil
+        for _, component in ipairs(bar.components) do
+          if component.menu == menu then
+            current_idx = component._.bar_idx
             break
           end
         end
+
+        if not current_idx or current_idx >= maxIdx then
+          return
+        end
+
+        -- Close current menu and pick next
+        menu:close()
+        bar:pick(current_idx + 1)
       end
       local expand_menu = function()
         local menu = utils.menu.get_current()
@@ -121,18 +143,18 @@ return {
       end
 
       return {
-
+        sources = {
+          path = {
+            preview = false, -- Don't preview files/directories
+          },
+        },
         menu = {
-          -- do not switch editor view on selection, use CR otherwise, the
-          -- next_breadcrumb will not work sometimes because the window changes
-          preview = false,
+          preview = true,
           keymaps = {
             ['<C-h>'] = function()
-              -- Move to previous breadcrumb
               prev_breadcrumb()
             end,
             ['<C-l>'] = function()
-              -- Move to next breadcrumb
               next_breadcrumb()
             end,
             ['h'] = function()
