@@ -7,6 +7,24 @@ return {
       -- { "<C-f>", LazyVim.pick("files"),                 desc = "Find Files" },
       { "<C-f>", require("telescope.builtin").find_files, desc = "Find Files (Root Dir)" },
     },
+    config = function(_, opts)
+      require("telescope").setup(opts)
+
+      -- Apply custom highlights
+      local colors = require("catppuccin.palettes").get_palette()
+
+      vim.api.nvim_set_hl(0, "TelescopePromptPrefix", { bg = colors.mantle, fg = colors.peach })
+      vim.api.nvim_set_hl(0, "TelescopePromptTitle", { bg = colors.surface1, fg = colors.yellow })
+      vim.api.nvim_set_hl(0, "TelescopeResultsTitle", { bg = colors.surface1, fg = colors.yellow })
+      vim.api.nvim_set_hl(0, "TelescopeSelection", { bg = colors.surface1, fg = colors.text })
+      vim.api.nvim_set_hl(0, "TelescopeResultsDiffAdd", { fg = colors.green })
+      vim.api.nvim_set_hl(0, "TelescopeResultsDiffChange", { fg = colors.yellow })
+      vim.api.nvim_set_hl(0, "TelescopeResultsDiffDelete", { fg = colors.red })
+      vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = colors.mantle })
+      vim.api.nvim_set_hl(0, "TelescopeBorder", { bg = colors.mantle, fg = colors.mantle })
+      vim.api.nvim_set_hl(0, "TelescopePromptBorder", { bg = colors.mantle, fg = colors.mantle })
+      vim.api.nvim_set_hl(0, "TelescopePromptNormal", { bg = colors.mantle, fg = colors.text })
+    end,
     opts = function(_, opts)
       local actions = require("telescope.actions")
       opts.defaults = opts.defaults or {}

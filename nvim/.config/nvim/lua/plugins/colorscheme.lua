@@ -171,6 +171,9 @@ return {
       },
       no_italic = true,
       no_bold = true,
+      integrations = {
+        telescope = { enabled = false },
+      },
       highlight_overrides = {
         all = function(colors)
           local U = require("catppuccin.utils.colors")
@@ -330,8 +333,8 @@ return {
               fg = colors.peach,
             },
             TelescopePromptTitle = {
-              bg = colors.surface1,
-              fg = colors.yellow,
+              bg = "#ff0000",  -- TEST: bright red background
+              fg = "#ffffff",  -- TEST: white text
             },
             TelescopeResultsTitle = {
               bg = colors.surface1,
