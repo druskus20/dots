@@ -55,6 +55,13 @@ return {
         end
       end
 
+      local function close_current_menu()
+        local menu = utils.menu.get_current()
+        if menu then
+          menu:close()
+        end
+      end
+
       local function navigate_breadcrumb(direction)
         local menu = utils.menu.get_current()
         if not menu then return end
@@ -111,8 +118,8 @@ return {
           keymaps = {
             ['<C-h>'] = function() navigate_breadcrumb(-1) end,
             ['<C-l>'] = function() navigate_breadcrumb(1) end,
-            ['h'] = function() navigate_breadcrumb(-1) end,
-            ['l'] = expand_menu,
+            ['h'] = close_current_menu,  -- Close current submenu level
+            ['l'] = expand_menu,          -- Expand into submenu
             ['<CR>'] = open_item_and_close_menu,
             ['o'] = open_item_and_close_menu,
           }
