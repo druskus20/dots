@@ -20,6 +20,7 @@ return {
     }
   },
   {
+    "Bekaboo/dropbar.nvim",
     event = "LspAttach",
     keys = {
       {
@@ -54,26 +55,18 @@ return {
         end
       end
 
-      local function prev_breadcrumb()
+      local function navigate_breadcrumb(direction)
         local menu = utils.menu.get_current()
-        if not menu then
-          return
-        end
+        if not menu then return end
 
-        -- Close nested menus
         if menu.prev_menu then
           menu.prev_menu:close()
         end
 
-        local prev_win = menu.prev_win
+        local bar = bar_utils.get({ win = menu.prev_win })
+        if not bar then return end
 
-        -- Get bar and find which component opened this menu
-        local bar = bar_utils.get({ win = prev_win })
-        if not bar then
-          return
-        end
-
-        -- Find the index by checking which component has this menu
+        -- Find current index
         local current_idx = nil
         for _, component in ipairs(bar.components) do
           if component.menu == menu then
@@ -82,53 +75,15 @@ return {
           end
         end
 
-        if not current_idx or current_idx <= 1 then
+        if not current_idx then return end
+
+        local target_idx = current_idx + direction
+        if target_idx < 1 or target_idx > #bar.components then
           return
         end
 
-        -- Close current menu and pick previous
         menu:close()
-        bar:pick(current_idx - 1)
-      end
-
-
-      local function next_breadcrumb()
-        local menu = utils.menu.get_current()
-        if not menu then
-          return
-        end
-
-        -- Close nested menus
-        if menu.prev_menu then
-          menu.prev_menu:close()
-        end
-
-        local prev_win = menu.prev_win
-
-        -- Get bar and find which component opened this menu
-        local bar = bar_utils.get({ win = prev_win })
-        if not bar then
-          return
-        end
-
-        local maxIdx = #bar.components
-
-        -- Find the index by checking which component has this menu
-        local current_idx = nil
-        for _, component in ipairs(bar.components) do
-          if component.menu == menu then
-            current_idx = component._.bar_idx
-            break
-          end
-        end
-
-        if not current_idx or current_idx >= maxIdx then
-          return
-        end
-
-        -- Close current menu and pick next
-        menu:close()
-        bar:pick(current_idx + 1)
+        bar:pick(target_idx)
       end
       local expand_menu = function()
         local menu = utils.menu.get_current()
@@ -151,18 +106,10 @@ return {
         menu = {
           preview = true,
           keymaps = {
-            ['<C-h>'] = function()
-              prev_breadcrumb()
-            end,
-            ['<C-l>'] = function()
-              next_breadcrumb()
-            end,
-            ['h'] = function()
-              prev_breadcrumb()
-            end,
-            ['l'] = function()
-              expand_menu()
-            end,
+            ['<C-h>'] = function() navigate_breadcrumb(-1) end,
+            ['<C-l>'] = function() navigate_breadcrumb(1) end,
+            ['h'] = function() navigate_breadcrumb(-1) end,
+            ['l'] = expand_menu,
             ['<CR>'] = open_item_and_close_menu,
             ['o'] = open_item_and_close_menu,
           }
