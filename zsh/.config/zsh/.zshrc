@@ -1,7 +1,7 @@
 # -------------------------------------------------
 # Should go first
 
-export TMUX_ENABLED="true"
+export TMUX_ENABLED="false"
 export TMUX_THEME="oled"
 
 # Start tmux (only if not already in a tmux session)

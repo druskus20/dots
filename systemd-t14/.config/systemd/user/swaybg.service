@@ -1,0 +1,13 @@
+[Unit]
+Description=Wallpaper tool for Wayland compositors
+Documentation=man:swaybg(1)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
+ExecStart=/usr/bin/swaybg
+
+[Install]
+WantedBy=graphical-session.target

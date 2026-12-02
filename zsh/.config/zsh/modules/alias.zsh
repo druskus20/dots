@@ -31,7 +31,7 @@ alias ls='eza --group-directories-first --color=auto'
 alias grep='grep --colour=auto' 
 alias egrep='egrep --colour=auto'
 alias fgrep='fgrep --colour=auto'
-alias diff="colordiff"
+alias diff="delta"
 alias cat="bat --plain --wrap=never --paging=never"
 alias tree="tree -C"
 

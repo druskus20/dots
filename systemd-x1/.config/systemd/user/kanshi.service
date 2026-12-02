@@ -1,0 +1,13 @@
+[Unit]
+Description=Dynamic display configuration daemon
+Documentation=man:kanshi(1)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
+ExecStart=/usr/bin/kanshi
+
+[Install]
+WantedBy=graphical-session.target
