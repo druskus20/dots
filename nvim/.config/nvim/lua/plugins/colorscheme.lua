@@ -333,8 +333,8 @@ return {
               fg = colors.peach,
             },
             TelescopePromptTitle = {
-              bg = "#ff0000",  -- TEST: bright red background
-              fg = "#ffffff",  -- TEST: white text
+              bg = "#ff0000", -- TEST: bright red background
+              fg = "#ffffff", -- TEST: white text
             },
             TelescopeResultsTitle = {
               bg = colors.surface1,
