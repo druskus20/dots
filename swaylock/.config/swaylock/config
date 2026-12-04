@@ -1,0 +1,27 @@
+# Background
+color=000000
+
+# Indicator
+indicator-idle-visible
+indicator-radius=100
+indicator-thickness=10
+
+# Colors
+inside-color=000000
+ring-color=444444
+ring-ver-color=0088ff
+ring-wrong-color=ff3333
+key-hl-color=0088ff
+bs-hl-color=ff3333
+
+# Text
+text-color=ffffff
+font=JetBrainsMono Nerd Font
+font-size=18
+
+# Caps Lock
+disable-caps-lock-text
+indicator-caps-lock
+
+# Feedback
+show-failed-attempts

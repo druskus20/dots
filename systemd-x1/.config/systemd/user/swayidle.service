@@ -6,7 +6,7 @@ After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/swayidle -w timeout 601 'niri msg action power-off-monitors' timeout 600 'swaylock -f -c 000000' before-sleep 'swaylock -f -c 000000'
+ExecStart=/usr/bin/swayidle -w timeout 601 'niri msg action power-off-monitors' timeout 600 '%h/.config/swaylock/lock.sh' before-sleep '%h/.config/swaylock/lock.sh' 
 Restart=on-failure
 
 

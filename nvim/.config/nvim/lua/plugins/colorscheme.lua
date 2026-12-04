@@ -288,7 +288,7 @@ return {
             LualineInnactiveBufferFix = { fg = colors.subtext1, bg = colors.surface2 },
           }
         end,
-        macchiatto = function(colors)
+        macchiato = function(colors)
           local U = require("catppuccin.utils.colors")
 
           local scrollbarHandle = "#504945"
