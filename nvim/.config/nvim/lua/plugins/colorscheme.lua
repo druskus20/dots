@@ -246,36 +246,36 @@ return {
 
             -- Scrollbar highlights
 
-            ScrollbarHandle = { bg = scrollbarHandle },
-            ScrollbarCursorHandle = { bg = U.darken(colors.text, 0.25, colors.base) },
+            ScrollbarThumb = { bg = scrollbarHandle },
+            ScrollbarCursorThumb = { bg = U.darken(colors.text, 0.25, colors.base) },
             -- link to CursorLine
             ScrollbarCursor = { bg = "#2a2b3c" },
 
-            ScrollbarSearchHandle = { fg = colors.yellow, bg = scrollbarHandle },
+            ScrollbarSearchThumb = { fg = colors.yellow, bg = scrollbarHandle },
             ScrollbarSearch = { fg = colors.yellow },
 
-            ScrollbarErrorHandle = { fg = colors.red, bg = scrollbarHandle },
+            ScrollbarErrorThumb = { fg = colors.red, bg = scrollbarHandle },
             ScrollbarError = { fg = colors.red },
 
-            ScrollbarWarnHandle = { fg = colors.yellow, bg = scrollbarHandle },
+            ScrollbarWarnThumb = { fg = colors.yellow, bg = scrollbarHandle },
             ScrollbarWarn = { fg = colors.yellow },
 
-            ScrollbarInfoHandle = { fg = colors.sky, bg = scrollbarHandle },
+            ScrollbarInfoThumb = { fg = colors.sky, bg = scrollbarHandle },
             ScrollbarInfo = { fg = colors.sky },
 
-            ScrollbarHintHandle = { fg = colors.teal, bg = scrollbarHandle },
+            ScrollbarHintThumb = { fg = colors.teal, bg = scrollbarHandle },
             ScrollbarHint = { fg = colors.teal },
 
-            ScrollbarMiscHandle = { fg = colors.pink, bg = scrollbarHandle },
+            ScrollbarMiscThumb = { fg = colors.pink, bg = scrollbarHandle },
             ScrollbarMisc = { fg = colors.pink },
 
-            ScrollbarGitAddHandle = { fg = colors.green, bg = scrollbarHandle },
+            ScrollbarGitAddThumb = { fg = colors.green, bg = scrollbarHandle },
             ScrollbarGitAdd = { fg = colors.green },
 
-            ScrollbarGitChangeHandle = { fg = colors.yellow, bg = scrollbarHandle },
+            ScrollbarGitChangeThumb = { fg = colors.yellow, bg = scrollbarHandle },
             ScrollbarGitChange = { fg = colors.yellow },
 
-            ScrollbarGitDeleteHandle = { fg = colors.red, bg = scrollbarHandle },
+            ScrollbarGitDeleteThumb = { fg = colors.red, bg = scrollbarHandle },
             ScrollbarGitDelete = { fg = colors.red },
 
             -- Blink
@@ -291,7 +291,7 @@ return {
         macchiato = function(colors)
           local U = require("catppuccin.utils.colors")
 
-          local scrollbarHandle = "#504945"
+          local scrollbarHandle = "#665c54"
 
           return {
             Comment = { fg = "#928374" },
@@ -375,59 +375,59 @@ return {
             },
 
             -- Scrollbar
-            ScrollbarHandle = { bg = scrollbarHandle },
-            ScrollbarCursorHandle = { bg = colors.overlay1 },
+            ScrollbarThumb = { bg = scrollbarHandle },
+            ScrollbarCursorThumb = { bg = colors.overlay2 },
             ScrollbarCursor = { bg = colors.surface1 },
 
-            ScrollbarSearchHandle = {
+            ScrollbarSearchThumb = {
               fg = colors.yellow,
               bg = scrollbarHandle,
             },
             ScrollbarSearch = { fg = colors.yellow },
 
-            ScrollbarErrorHandle = {
+            ScrollbarErrorThumb = {
               fg = colors.red,
               bg = scrollbarHandle,
             },
             ScrollbarError = { fg = colors.red },
 
-            ScrollbarWarnHandle = {
+            ScrollbarWarnThumb = {
               fg = colors.yellow,
               bg = scrollbarHandle,
             },
             ScrollbarWarn = { fg = colors.yellow },
 
-            ScrollbarInfoHandle = {
+            ScrollbarInfoThumb = {
               fg = colors.sky,
               bg = scrollbarHandle,
             },
             ScrollbarInfo = { fg = colors.sky },
 
-            ScrollbarHintHandle = {
+            ScrollbarHintThumb = {
               fg = colors.teal,
               bg = scrollbarHandle,
             },
             ScrollbarHint = { fg = colors.teal },
 
-            ScrollbarMiscHandle = {
+            ScrollbarMiscThumb = {
               fg = colors.pink,
               bg = scrollbarHandle,
             },
             ScrollbarMisc = { fg = colors.pink },
 
-            ScrollbarGitAddHandle = {
+            ScrollbarGitAddThumb = {
               fg = colors.green,
               bg = scrollbarHandle,
             },
             ScrollbarGitAdd = { fg = colors.green },
 
-            ScrollbarGitChangeHandle = {
+            ScrollbarGitChangeThumb = {
               fg = colors.yellow,
               bg = scrollbarHandle,
             },
             ScrollbarGitChange = { fg = colors.yellow },
 
-            ScrollbarGitDeleteHandle = {
+            ScrollbarGitDeleteThumb = {
               fg = colors.red,
               bg = scrollbarHandle,
             },
@@ -520,35 +520,35 @@ return {
 
             LspInlayHint = { fg = U.darken(colors.text, 0.15, colors.mantle), bg = "" },
 
-            ScrollbarHandle = { bg = scrollbarHandle },
-            ScrollbarCursorHandle = { bg = U.darken(colors.text, 0.65, colors.base) },
+            ScrollbarThumb = { bg = scrollbarHandle },
+            ScrollbarCursorThumb = { bg = U.darken(colors.text, 0.65, colors.base) },
             ScrollbarCursor = { bg = "#e3d5ad" },
 
-            ScrollbarSearchHandle = { fg = colors.yellow, bg = scrollbarHandle },
+            ScrollbarSearchThumb = { fg = colors.yellow, bg = scrollbarHandle },
             ScrollbarSearch = { fg = colors.yellow },
 
-            ScrollbarErrorHandle = { fg = colors.red, bg = scrollbarHandle },
+            ScrollbarErrorThumb = { fg = colors.red, bg = scrollbarHandle },
             ScrollbarError = { fg = colors.red },
 
-            ScrollbarWarnHandle = { fg = colors.yellow, bg = scrollbarHandle },
+            ScrollbarWarnThumb = { fg = colors.yellow, bg = scrollbarHandle },
             ScrollbarWarn = { fg = colors.yellow },
 
-            ScrollbarInfoHandle = { fg = colors.sky, bg = scrollbarHandle },
+            ScrollbarInfoThumb = { fg = colors.sky, bg = scrollbarHandle },
             ScrollbarInfo = { fg = colors.sky },
 
-            ScrollbarHintHandle = { fg = colors.teal, bg = scrollbarHandle },
+            ScrollbarHintThumb = { fg = colors.teal, bg = scrollbarHandle },
             ScrollbarHint = { fg = colors.teal },
 
-            ScrollbarMiscHandle = { fg = colors.pink, bg = scrollbarHandle },
+            ScrollbarMiscThumb = { fg = colors.pink, bg = scrollbarHandle },
             ScrollbarMisc = { fg = colors.pink },
 
-            ScrollbarGitAddHandle = { fg = colors.green, bg = scrollbarHandle },
+            ScrollbarGitAddThumb = { fg = colors.green, bg = scrollbarHandle },
             ScrollbarGitAdd = { fg = colors.green },
 
-            ScrollbarGitChangeHandle = { fg = colors.yellow, bg = scrollbarHandle },
+            ScrollbarGitChangeThumb = { fg = colors.yellow, bg = scrollbarHandle },
             ScrollbarGitChange = { fg = colors.yellow },
 
-            ScrollbarGitDeleteHandle = { fg = colors.red, bg = scrollbarHandle },
+            ScrollbarGitDeleteThumb = { fg = colors.red, bg = scrollbarHandle },
             ScrollbarGitDelete = { fg = colors.red },
 
             BlinkCmpMenu = { bg = colors.mantle },
