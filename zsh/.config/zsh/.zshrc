@@ -2,7 +2,7 @@
 # Should go first
 
 export TMUX_ENABLED="false"
-export TMUX_THEME=light
+export TMUX_THEME=oled
 
 # Start tmux (only if not already in a tmux session)
 function safe-start-tmux() {

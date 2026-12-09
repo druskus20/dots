@@ -1,0 +1,20 @@
+[Unit]
+Description=awww daemon (%i)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/awww-daemon -n %i
+Restart=on-failure
+RestartSec=2
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+
+[Install]
+WantedBy=graphical-session.target
+
+
+
+

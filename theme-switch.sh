@@ -33,12 +33,8 @@ nvim() {
   local file="./nvim/.config/nvim/lua/plugins/colorscheme.lua"
   VARIANT=none
   case "$DESIRED" in
-    "dark")
-      VARIANT=macchiato
-      ;;
-    "light")
-      VARIANT=latte
-      ;;
+    "dark") VARIANT=macchiato ;;
+    "light") VARIANT=latte ;;
   esac
   # choose between latte and macchiato - robust pattern  - ignore comments
   sed -i "s/^\(\s*colorscheme\s*=\s*\).*/\1\"catppuccin-$VARIANT\",/" "$file"
@@ -60,12 +56,8 @@ mako() {
  
   DESIRED_COLOR=none
   case "$DESIRED" in
-    "dark")
-      DESIRED_COLOR="#303030"
-      ;;
-    "light")
-      DESIRED_COLOR="#ebdbb2"
-      ;;
+    "dark") DESIRED_COLOR="#303030" ;;
+    "light") DESIRED_COLOR="#ebdbb2" ;;
   esac
 
   local  file="./mako/.config/mako/config"
@@ -97,15 +89,11 @@ bat() {
 
   VARIANT=none
   case "$DESIRED" in
-    "dark")
-      VARIANT="Dark"
-      ;;
-    "light")
-      VARIANT="Light"
-      ;;
+    "dark") VARIANT="Dark" ;;
+    "light") VARIANT="Light" ;;
   esac
   sed -i "s/^--theme=.*/--theme=\"Gruvbox $VARIANT\"/" "$file"
-  "./bat/.config/bat/rebuild-cache.sh" 
+  "./bat/.config/bat/rebuild-cache.sh" > /dev/null
 }
 
 vicinae() {
@@ -119,12 +107,8 @@ vicinae() {
   local file="./vicinae/.config/vicinae/settings.json"
   VARIANT=none
   case "$DESIRED" in
-    "dark")
-      VARIANT=vicinae-dark
-      ;;
-    "light")
-      VARIANT=gruvbox-light
-      ;;
+    "dark") VARIANT=vicinae-dark ;;
+    "light") VARIANT=gruvbox-light ;;
   esac
 
 }
@@ -132,12 +116,12 @@ vicinae() {
 start_bard() {
   case "$DESIRED" in
     "dark")
-      pkill bard; sleep 1
-      bard_oled & disown
+      systemctl --user stop bard.service 
+      systemctl --user start bard_oled.service 
       ;;
     "light")
-      pkill bard; sleep 1
-      bard run & disown
+      systemctl --user stop bard.service 
+      systemctl --user start bard.service
       ;;
   esac
 }
@@ -150,10 +134,30 @@ system_theme() {
 tmux_zsh() {
   # configured in zsh with export TMUX_THEME="oled|light|dark"
   local file="./zsh/.config/zsh/.zshrc"
-  sed -i "s/^export TMUX_THEME=.*/export TMUX_THEME=$DESIRED/" "$file"
+  VARIANT=none
+  case "$DESIRED" in
+    "dark") VARIANT=oled ;;
+    "light") VARIANT=light ;;
+  esac
+  sed -i "s/^export TMUX_THEME=.*/export TMUX_THEME=$VARIANT/" "$file"
 }
 
-               
+wallpaper() {
+  # set wallpaper to dark or light
+
+  case "$DESIRED" in
+    "dark")
+      awww clear 000000 -n wallpaper
+      awww clear 000000 -n backdrop
+      ;;
+    "light")
+      awww img img/bg/leaves2.jpg -n wallpaper
+      awww img img/bg/leaves2-blur.jpg -n backdrop
+      ;;
+  esac
+
+}
+
 
 echo "Switching to $DESIRED theme.."
 
@@ -164,7 +168,7 @@ echo "Mako"; mako
 echo "Git Delta"; git_delta
 echo "Bat"; bat 
 echo "Vicinae"; vicinae
-#echo "Swww"; swww        
 echo "Bard"; start_bard
 echo "System"; system_theme
 echo "Tmux"; tmux_zsh
+echo "Wallpaper"; wallpaper

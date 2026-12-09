@@ -1,5 +1,5 @@
-spawn-at-startup "swww-daemon" "-n" "wallpaper"
-spawn-at-startup "swww-daemon" "-n" "backdrop"
+//spawn-at-startup "swww-daemon" "-n" "wallpaper"
+//spawn-at-startup "swww-daemon" "-n" "backdrop"
 //spawn-at-startup "swww" "img" "/home/drusk/img/bg/leaves3.jpg" "-n" "wallpaper"
 //spawn-at-startup "swww" "img" "/home/drusk/img/bg/leaves3-blur.jpg" "-n" "backdrop"
 
