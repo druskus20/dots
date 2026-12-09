@@ -1,6 +1,6 @@
 profile home-desk {
   output "Samsung Display Corp. 0x419F Unknown"        mode 2880x1800@120.000 position 0,0 scale 1.0
-  output "Lenovo Group Limited LEN P27q-10 0x01010101" mode 2560x1440         position 2560,0 scale 1.0
+  output "Samsung Electric Company LS27A600N HNMX400208" mode 2560x1440@74.999         position 2560,0 scale 1.0
   output "Samsung Electric Company LS27A600N HNMX400145"  mode 2560x1440@74.999         position 0,0 scale 1.0
 }
 
