@@ -18,6 +18,12 @@ case "$1" in
     ;;
 esac
 
+ln_relative() {
+  # ln -sf target file
+  local target="$1"
+  local file="$2"
+  ln -sf "$(realpath --relative-to="$(dirname "$file")" "$target")" "$file"
+}
 
 foot() {
   # initial-color-theme=dark|light
@@ -45,7 +51,8 @@ nvim() {
 eza() {
   # theme.yml -> ./gruvbox-dark.yml
   local file="./eza/.config/eza/theme.yml"
-  ln -sf "./eza/.config/eza/gruvbox-$DESIRED.yml" "$file"
+  local target="./eza/.config/eza/gruvbox-$DESIRED.yml"
+  ln_relative "$target" "$file"
   return 0
 }
 
@@ -74,13 +81,16 @@ mako() {
 
     { print }
   ' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
-  return 0
+
+  systemctl --user restart mako.service
+
 }
 
 git_delta() {
   #  config.delta -> ./config.delta.dark
   local file="./git/.config/git/config.delta"
-  ln -sf ${file}.${DESIRED} "$file"
+  local target="./git/.config/git/config.delta.${DESIRED}"
+  ln_relative "$target" "$file"
 }
 
 bat() {
@@ -111,6 +121,8 @@ vicinae() {
     "light") VARIANT=gruvbox-light ;;
   esac
 
+  systemctl --user restart vicinae.service
+
 }
 
 start_bard() {
@@ -120,7 +132,7 @@ start_bard() {
       systemctl --user start bard_oled.service 
       ;;
     "light")
-      systemctl --user stop bard.service 
+      systemctl --user stop bard_oled.service 
       systemctl --user start bard.service
       ;;
   esac
@@ -144,18 +156,10 @@ tmux_zsh() {
 
 wallpaper() {
   # set wallpaper to dark or light
+  local relative_dir="./bg/.config/bg"
 
-  case "$DESIRED" in
-    "dark")
-      awww clear 000000 -n wallpaper
-      awww clear 000000 -n backdrop
-      ;;
-    "light")
-      awww img img/bg/leaves2.jpg -n wallpaper
-      awww img img/bg/leaves2-blur.jpg -n backdrop
-      ;;
-  esac
-
+  # Run the script from the relative directory to ensure it can find the wallpapers
+  (cd $relative_dir && sh "set-bgs.sh" "$DESIRED")
 }
 
 
@@ -172,3 +176,5 @@ echo "Bard"; start_bard
 echo "System"; system_theme
 echo "Tmux"; tmux_zsh
 echo "Wallpaper"; wallpaper
+
+echo $DESIRED > ${XDG_CONFIG_HOME:-$HOME/.config}/theme
