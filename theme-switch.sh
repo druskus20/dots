@@ -159,13 +159,36 @@ system_theme() {
 
 tmux_zsh() {
   # configured in zsh with export TMUX_THEME="oled|light|dark"
-  local file="./zsh/.config/zsh/.zshrc"
+  local conf="$HOME/.config/tmux/tmux.conf"
+  local zshrc="./zsh/.config/zsh/.zshrc"
   VARIANT=none
   case "$DESIRED" in
     "dark") VARIANT=oled ;;
     "light") VARIANT=light ;;
   esac
-  sed -i "s/^export TMUX_THEME=.*/export TMUX_THEME=$VARIANT/" "$file"
+  sed -i "s/^export TMUX_THEME=.*/export TMUX_THEME=$VARIANT/" "$zshrc"
+
+  
+  for sock in /tmp/tmux-"$(id -u)"/*; do
+    [ -S "$sock" ] || continue
+    t=(tmux -S "$sock")
+    "${t[@]}" has-session 2>/dev/null || continue   # skip dead sockets
+
+    # (global + each sessions copy)
+    "${t[@]}" set-environment -g TMUX_THEME "$VARIANT"
+    for s in $("${t[@]}" list-sessions -F '#{session_id}'); do
+      "${t[@]}" set-environment -t "$s" TMUX_THEME "$VARIANT"
+    done
+
+    # clear options set with -o / -oF
+    "${t[@]}" show -g | grep -oE '^@(thm|catppuccin)_[a-zA-Z_0-9]*' \
+      | xargs -r -n1 "${t[@]}" set -gu
+
+    "${t[@]}" source-file "$conf"
+    "${t[@]}" refresh-client -S
+  done
+
+
 }
 
 wallpaper() {
