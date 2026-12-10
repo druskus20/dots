@@ -37,7 +37,7 @@ foot() {
   return 0
 }
 
-nvim() {
+do_nvim() {
   #opts = {
   #  colorscheme = "catppuccin-macchiato",
   #},
@@ -48,8 +48,17 @@ nvim() {
     "dark") VARIANT=macchiato ;;
     "light") VARIANT=latte ;;
   esac
-  # choose between latte and macchiato - robust pattern  - ignore comments
+
+  # ignore comments
   sed -i "s/^\(\s*colorscheme\s*=\s*\).*/\1\"catppuccin-$VARIANT\",/" "$file"
+
+  # update running instances
+  local sock
+  for sock in "${XDG_RUNTIME_DIR:-/tmp}"/nvim.*.0; do
+    echo "server: $sock"
+    [ -S "$sock" ] || continue
+    nvim --server "$sock" --remote-expr "execute('colorscheme catppuccin-$VARIANT')" >/dev/null 2>&1 &
+  done
   return 0
 }
 
@@ -203,7 +212,7 @@ wallpaper() {
 echo "Switching to $DESIRED theme.."
 
 echo "Foot"; foot
-echo "Nvim"; nvim 
+echo "Nvim"; do_nvim 
 echo "Eza"; eza
 echo "Mako"; mako
 echo "Git Delta"; git_delta
