@@ -55,7 +55,6 @@ do_nvim() {
   # update running instances
   local sock
   for sock in "${XDG_RUNTIME_DIR:-/tmp}"/nvim.*.0; do
-    echo "server: $sock"
     [ -S "$sock" ] || continue
     nvim --server "$sock" --remote-expr "execute('colorscheme catppuccin-$VARIANT')" >/dev/null 2>&1 &
   done
