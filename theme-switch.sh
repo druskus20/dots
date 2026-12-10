@@ -28,6 +28,12 @@ ln_relative() {
 foot() {
   # initial-color-theme=dark|light
   sed -i "s/^initial-color-theme=.*/initial-color-theme=$DESIRED/" ./foot/.config/foot/foot.ini
+
+  case $DESIRED in
+    "light") pkill -USR2 foot ;;
+    "dark") pkill -USR1 foot ;;
+  esac
+
   return 0
 }
 
@@ -58,29 +64,37 @@ eza() {
 
 mako() {
   #background-color=#303030
+  #text-color=#ebdbb2
   #[urgency=critical]
   #background-color=#cc241d
  
-  DESIRED_COLOR=none
+  BG_COLOR=none
+  TEXT_COLOR=none
   case "$DESIRED" in
-    "dark") DESIRED_COLOR="#303030" ;;
-    "light") DESIRED_COLOR="#ebdbb2" ;;
+    "dark") BG_COLOR="#303030"; TEXT_COLOR="#ebdbb2" ;;
+    "light") BG_COLOR="#ebdbb2"; TEXT_COLOR="#303030" ;;
   esac
 
   local  file="./mako/.config/mako/config"
 
+
   # just match the one not in a section
-  awk -v color="$DESIRED_COLOR" '
+  awk -v bg_color="$BG_COLOR" -v text_color="$TEXT_COLOR" '
     /^\[/ {
       section = 1
     }
 
     !section && /^background-color=/ {
-      sub(/=.*/, "=" color)
+      sub(/=.*/, "=" bg_color)
+    }
+
+    !section && /^text-color=/ {
+      sub(/=.*/, "=" text_color)
     }
 
     { print }
   ' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
+
 
   systemctl --user restart mako.service
 

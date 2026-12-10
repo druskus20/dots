@@ -596,7 +596,7 @@ return {
     "LazyVim/LazyVim",
     opts = {
       --colorscheme = "catppuccin-latte",
-      colorscheme = "catppuccin-latte",
+      colorscheme = "catppuccin-macchiato",
       --colorscheme = "zenith-light",
       --colorscheme = "zenbones",
     },
