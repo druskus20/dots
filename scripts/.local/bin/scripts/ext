@@ -1,4 +1,6 @@
-#!/bin/sh
+#!/bin/bash
+
+# sudo dnf install tar bzip2 gzip xz unzip unrar p7zip ncompress zstd
 
 while getopts "hc" o; do
     case "${o}" in
@@ -60,10 +62,10 @@ case "$archive" in
         progress | tar xzf -
         ;;
     *.tar.xz)
-        progress | tar xJf -
+        progress | tar xjf -
         ;;
     *.tar.zst)
-        progress | tar -I zstd -xf -
+        progress | tar -i zstd -xf -
         ;;
     *.tar)
         progress | tar xf -
@@ -83,7 +85,7 @@ case "$archive" in
     *.zip) unzip "$archive" ;;
     *.rar) unrar x -ad "$archive" ;;
     *.7z) 7z x "$archive" ;;
-    *.Z) uncompress "$archive" ;;
+    *.z) uncompress "$archive" ;;
     *.exe) cabextract "$archive" ;;
     *)
         printf "extract: '%s' - unknown archive method\n" "$archive"

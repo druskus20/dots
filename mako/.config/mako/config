@@ -6,8 +6,8 @@ sort=-time
 layer=overlay
 icons=1
 default-timeout=5000
-background-color=#303030
-text-color=#ebdbb2
+background-color=#ebdbb2
+text-color=#303030
 border-size=0
 border-radius=5
 
